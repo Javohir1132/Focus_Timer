@@ -1,0 +1,180 @@
+:root {
+    --light-bg: linear-gradient(-45deg, #f0f0ff, #e0f0ff, #f0f0f0, #e0e0ff);
+    --dark-bg: linear-gradient(-45deg, #111, #222, #111, #333);
+    --light-neon: #00f0ff;
+    --dark-neon: #ff00ff;
+    --timer-font: 'Segoe UI', sans-serif;
+}
+
+body {
+    margin:0;
+    font-family: var(--timer-font);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    transition: background 0.5s ease;
+    background-color: black;
+}
+
+body.light {
+    background: var(--light-bg);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+    color:#111;
+}
+
+body.dark {
+    background: var(--dark-bg);
+    background-size: 400% 400%;
+    animation: gradientShift 25s ease infinite;
+    color:#fff;
+}
+
+@keyframes gradientShift {
+    0% { background-position:0% 50%; }
+    50% { background-position:100% 50%; }
+    100% { background-position:0% 50%; }
+}
+
+.container {
+    text-align:center;
+    padding:2rem;
+    border-radius:15px;
+    background: rgba(0,0,0,0.05);
+    box-shadow:0 0 25px rgba(0,0,0,0.3);
+    max-width:400px;
+    width:90%;
+}
+
+.timer {
+    font-size:4rem;
+    font-weight:bold;
+    margin:1.5rem 0;
+    text-shadow:0 0 15px var(--light-neon);
+}
+
+body.dark .timer { 
+    text-shadow:0 0 15px var(--dark-neon); 
+}
+
+.controls button {
+    padding:0.7rem 1.5rem;
+    margin:0.5rem;
+    border:none;
+    border-radius:12px;
+    font-size:1rem;
+    cursor:pointer;
+    background: var(--light-neon);
+    box-shadow:10 7 30px var(--light-neon);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    color: #000;
+}
+
+.controls button:hover { 
+    transform: scale(1.1); 
+    box-shadow:0 0 25px var(--light-neon);
+}
+
+body.dark .controls button { 
+    background: var(--dark-neon); 
+    box-shadow:0 0 12px var(--dark-neon); 
+}
+
+.mode-switch { 
+    margin-top:1rem; 
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    gap:0.5rem; 
+}
+
+.switch { position:relative; display:inline-block; width:50px; height:24px; }
+.switch input { opacity:0; width:0; height:0; }
+
+.slider { 
+    position:absolute; 
+    cursor:pointer; 
+    background-color: gray; 
+    border-radius:24px; 
+    top:0; left:0; right:0; bottom:0; 
+    transition:0.4s; 
+}
+
+.slider:before { 
+    position:absolute; 
+    content:""; 
+    height:18px; width:18px; 
+    left:3px; bottom:3px; 
+    background:white; 
+    border-radius:50%; 
+    transition:0.4s; 
+}
+
+input:checked + .slider { background-color:#2196F3; }
+input:checked + .slider:before { transform:translateX(26px); }
+
+.progress-bar { 
+    height:15px; 
+    width:100%; 
+    background:rgba(255,255,255,0.2); 
+    border-radius:12px; 
+    margin-top:1.5rem; 
+    overflow:hidden; 
+}
+
+.progress { 
+    height:100%; width:0%;
+    background: linear-gradient(90deg,#00f0ff,#ff00ff);
+    transition:width 1s linear; 
+}
+
+.onboarding {
+    position:fixed; 
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.9);
+    display:flex; 
+    justify-content:center; 
+    align-items:center;
+    z-index:100;
+}
+
+.onboarding-card {
+    text-align:center;
+    background: linear-gradient(135deg, #00f0ff, #ff00ff);
+    padding:2rem;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(255,0,255,0.7);
+    animation: onboardingFade 1s ease forwards;
+    color:white;
+}
+
+.onboarding h2 { font-size:2rem; margin-bottom:1rem; }
+.onboarding p { font-size:1.2rem; margin-bottom:2rem; }
+
+.onboarding button {
+    padding:0.8rem 2rem; 
+    border:none; 
+    border-radius:15px;
+    background:#fff; 
+    color:#ff00ff; 
+    font-size:1rem;
+    cursor:pointer; 
+    box-shadow:0 0 15px #ff00ff;
+}
+
+.onboarding button:hover { 
+    transform:scale(1.05); 
+    box-shadow:0 0 30px #ff00ff; 
+}
+
+@keyframes onboardingFade {
+    0% { opacity:0; transform:translateY(-50px); }
+    100% { opacity:1; transform:translateY(0); }
+}
+
+@media (max-width:500px) {
+    .timer { font-size:3rem; }
+    .controls button { padding:0.5rem 1rem; margin:0.3rem; }
+    .onboarding-card { padding:1.5rem; }
+}
